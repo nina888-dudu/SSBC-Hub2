@@ -1,190 +1,710 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>SSBC Business Society</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:'Poppins','Noto Sans SC',sans-serif;
-    background:#07111f;
-    color:white;
-    overflow-x:hidden;
-}
-
-/* ===== HERO SECTION ===== */
-
-.hero{
-    height:100vh;
-    background:
-    linear-gradient(rgba(5,10,20,0.75), rgba(5,10,20,0.85)),
-    url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1974&auto=format&fit=crop');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSBC Nexus | Business • Competition • Leadership</title>
+    <!-- 引入 Font Awesome 图标库和 Google 字体 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+SC:wght@300;500;700&display=swap" rel="stylesheet">
     
-    background-size:cover;
-    background-position:center;
+    <style>
+        /* --- 全局样式与变量 --- */
+        :root {
+            --bg-dark: #0a0f1d;
+            --bg-card: #131c31;
+            --primary-blue: #0052ff;
+            --accent-gold: #d4af37;
+            --text-light: #f5f7fa;
+            --text-gray: #8a99ad;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    padding:20px;
-}
+        body {
+            font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
 
-/* ===== CONTENT ===== */
+        html {
+            scroll-behavior: smooth;
+        }
 
-.hero-content{
-    max-width:900px;
-}
+        /* --- 导航栏 Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 15, 29, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            transition: var(--transition);
+        }
 
-.logo{
-    font-size:20px;
-    letter-spacing:4px;
-    color:#d4af37;
-    margin-bottom:20px;
-    font-weight:600;
-}
+        nav.scrolled {
+            padding: 12px 8%;
+            background: rgba(10, 15, 29, 0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
 
-.hero h1{
-    font-size:72px;
-    font-weight:700;
-    line-height:1.1;
-    margin-bottom:25px;
-}
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-.highlight{
-    color:#d4af37;
-}
+        .logo span {
+            color: var(--primary-blue);
+        }
 
-.hero p{
-    font-size:22px;
-    line-height:1.8;
-    color:#d9d9d9;
-    margin-bottom:40px;
-}
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
 
-/* ===== BUTTONS ===== */
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
 
-.buttons{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-}
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+        }
 
-.btn{
-    padding:16px 38px;
-    border-radius:50px;
-    text-decoration:none;
-    font-size:16px;
-    font-weight:600;
-    transition:0.3s ease;
-}
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: var(--transition);
+        }
 
-.btn-primary{
-    background:#d4af37;
-    color:#07111f;
-}
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
 
-.btn-primary:hover{
-    transform:translateY(-4px);
-    box-shadow:0 10px 25px rgba(212,175,55,0.35);
-}
+        /* --- 通用 Section 样式 --- */
+        section {
+            padding: 100px 8% 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
 
-.btn-secondary{
-    border:2px solid white;
-    color:white;
-}
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            letter-spacing: 1px;
+        }
 
-.btn-secondary:hover{
-    background:white;
-    color:#07111f;
-}
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--primary-blue);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
 
-/* ===== SMALL GLOW EFFECT ===== */
+        /* --- 首页 Hero Section --- */
+        #home {
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(0, 82, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+            overflow: hidden;
+            text-align: center;
+            padding-top: 150px;
+        }
 
-.glow{
-    position:absolute;
-    width:500px;
-    height:500px;
-    background:rgba(212,175,55,0.08);
-    filter:blur(120px);
-    border-radius:50%;
-    top:-100px;
-    right:-100px;
-}
+        .hero-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            z-index: 2;
+        }
 
-/* ===== RESPONSIVE ===== */
+        .hero-slogan {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.2s;
+        }
 
-@media(max-width:768px){
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.4s;
+        }
 
-.hero h1{
-    font-size:48px;
-}
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.6s;
+        }
 
-.hero p{
-    font-size:18px;
-}
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.8s;
+        }
 
-}
+        .btn {
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
 
-</style>
+        .btn-primary {
+            background: var(--primary-blue);
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(0, 82, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 82, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* 粒子背景模拟效果 */
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: linear-gradient(to bottom, ellipse, #000, transparent);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- 竞赛介绍 Competitions (3D 卡片) --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 40px 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 82, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(0, 82, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 82, 255, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon {
+            color: var(--accent-gold);
+            transform: rotateY(360deg);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.05);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        /* --- 历届传承 Leadership Timeline --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '🏆';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            right: -15px;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--primary-blue);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .left { left: 0; text-align: right; }
+        .right { left: 50%; text-align: left; }
+        .right::after { left: -15px; }
+
+        .timeline-content {
+            padding: 25px;
+            background: var(--bg-card);
+            position: relative;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.02);
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover .timeline-content {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+
+        .timeline-item:hover::after {
+            background-color: var(--accent-gold);
+            transform: scale(1.2);
+        }
+
+        .time-year {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .timeline-content h3 { margin-bottom: 10px; }
+        .timeline-content quote {
+            display: block;
+            font-style: italic;
+            color: var(--text-gray);
+            margin-top: 10px;
+            border-left: 2px solid var(--primary-blue);
+            padding-left: 10px;
+        }
+        .left .timeline-content quote {
+            border-left: none;
+            border-right: 2px solid var(--primary-blue);
+            padding-left: 0;
+            padding-right: 10px;
+        }
+
+        /* --- 荣誉中心 Awards & 照片墙 --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 200px;
+            background: #1e293b;
+            cursor: pointer;
+        }
+
+        /* 这里用纯色或渐变占位，你以后可以替换为真正图片的 background-image */
+        .gallery-item.img-placeholder-1 { background: linear-gradient(135deg, #1e3a8a, #0d9488); }
+        .gallery-item.img-placeholder-2 { background: linear-gradient(135deg, #311b92, #00796b); }
+        .gallery-item.img-placeholder-3 { background: linear-gradient(135deg, #4a148c, #880e4f); }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 15, 29, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transition: var(--transition);
+            transform: translateY(10px);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        /* --- 互动加入与匹配 Join Us & Team Matching --- */
+        .interactive-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .form-mock-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-mock-card i {
+            font-size: 3.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        /* --- 页脚 Footer --- */
+        footer {
+            background: #060913;
+            padding: 40px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- 动画关键帧 --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- 响应式媒体查询 --- */
+        @media (max-width: 768px) {
+            nav { padding: 20px 5%; }
+            .nav-links { display: none; } /* 手机端先隐藏，后续可做汉堡菜单 */
+            .hero-title { font-size: 2.8rem; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .left, .right { text-align: left; left: 0; }
+            .left::after, .right::after { left: 15px; }
+            .left .timeline-content quote { border-left: 2px solid var(--primary-blue); border-right: none; padding-left: 10px; }
+            .interactive-container { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="glow"></div>
+    <!-- 导航栏 -->
+    <nav id="navbar">
+        <div class="logo"><i class="fa-solid nucleo fa-chart-network"></i>SSBC<span>.Nexus</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">首页</a></li>
+            <li><a href="#competitions">顶级商赛</a></li>
+            <li><a href="#leadership">历届传承</a></li>
+            <li><a href="#awards">荣誉殿堂</a></li>
+            <li><a href="#join">加入&组队</a></li>
+        </ul>
+    </nav>
 
-<section class="hero">
-
-    <div class="hero-content">
-
-        <div class="logo">
-            SSBC BUSINESS SOCIETY
+    <!-- 首页 Hero Section -->
+    <section id="home">
+        <div class="grid-bg"></div>
+        <div class="hero-container">
+            <p class="hero-slogan">Business • Competition • Leadership</p>
+            <h1 class="hero-title">探索未来商业的<br><span style="color: var(--primary-blue);">无限可能性</span></h1>
+            <p class="hero-desc">
+                SSBC 成立于2023年4月11日。我们是一个由学生领导的顶尖商业社团，专注于商业竞赛、创业、金融与领导力培养。通过组织模拟比赛、对接专业资源，助力成员在各大国际舞台上斩获荣誉。
+            </p>
+            <div class="hero-buttons">
+                <a href="#join" class="btn btn-primary">立即加入 SSBC <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#competitions" class="btn btn-secondary">了解商赛指南</a>
+            </div>
         </div>
+    </section>
 
-        <h1>
-            Empowering <span class="highlight">Future Business Leaders</span><br>
-            培养下一代商业领导者
-        </h1>
-
-        <p>
-            SSBC is a student-led business society focused on entrepreneurship,
-            leadership, finance, and global business competitions.<br><br>
-
-            SSBC 是一个由学生领导的商业社团，
-            致力于培养商业思维、领导力与国际化竞争能力。
-        </p>
-
-        <div class="buttons">
-
-            <a href="#" class="btn btn-primary">
-                Join Us 加入我们
-            </a>
-
-            <a href="#" class="btn btn-secondary">
-                Learn More 了解更多
-            </a>
-
+    <!-- 商赛介绍 Section -->
+    <section id="competitions">
+        <h2 class="section-title">国际顶尖商赛指南</h2>
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>BPA</h3>
+                <p>商业全能挑战 (Business Professionals of America)，涵盖市场营销、金融等方向，注重商业实战演练。</p>
+                <div class="card-tags">
+                    <span class="tag">商业实战</span><span class="tag">全能进阶</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>NEC</h3>
+                <p>全美经济学挑战 (National Economics Challenge)，专注宏微观经济学理论与案例分析，极具含金量。</p>
+                <div class="card-tags">
+                    <span class="tag">经济学</span><span class="tag">学术硬核</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                <h3>Wharton</h3>
+                <p>沃顿高校投资竞赛 (WGHSIC)，全球顶尖模拟投资与策略制定，考验团队资产配置与风险控制。 </p>
+                <div class="card-tags">
+                    <span class="tag">量化投资</span><span class="tag">资产配置</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>DECA / FBLA</h3>
+                <p>两大经典商业领袖挑战，包含商业报告与即兴演讲，全方位培养职场素养与统筹能力。</p>
+                <div class="card-tags">
+                    <span class="tag">领袖气质</span><span class="tag">即兴演说</span>
+                </div>
+            </div>
         </div>
+    </section>
 
-    </div>
+    <!-- 历届传承 Section -->
+    <section id="leadership">
+        <h2 class="section-title">历届传承 Leadership</h2>
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="time-year">2023 - 创始元年</div>
+                    <h3>破土而出，奠定基石</h3>
+                    <p>由创始团队正式成立社团，秉持着探索更多可能性的宗旨，解答 AP/AL 课程疑问，搭建起第一批核心学术资源。</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <div class="time-year">2024 - 蓬勃发展</div>
+                    <h3>跨界融合，展露锋芒</h3>
+                    <p>引入系统化模拟商赛机制，邀请校内外专业导师提供深度辅导，社员开始批量入局国际主流商赛。</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="time-year">2025 - 黄金时代</div>
+                    <h3>矩阵传承，顶峰相见</h3>
+                    <p>实现社团数字化转型，历届成员经验共享。正如社长所说：</p>
+                    <quote>"SSBC is more than competitions. It’s a place where students grow together."</quote>
+                </div>
+            </div>
+        </div>
+    </section>
 
-</section>
+    <!-- 荣誉殿堂 & 现场掠影 Section -->
+    <section id="awards">
+        <h2 class="section-title">荣誉殿堂 & 现场掠影</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item img-placeholder-1">
+                <div class="gallery-overlay">
+                    <h4>International Award</h4>
+                    <p>BPA 全球站商业报告金奖</p>
+                    <span class="tag">Team 2025</span>
+                </div>
+            </div>
+            <div class="gallery-item img-placeholder-2">
+                <div class="gallery-overlay">
+                    <h4>National Top 10%</h4>
+                    <p>NEC 全美经济学挑战团队高分表彰</p>
+                    <span class="tag">Team 2024</span>
+                </div>
+            </div>
+            <div class="gallery-item img-placeholder-3">
+                <div class="gallery-overlay">
+                    <h4>Offline Workshop</h4>
+                    <p>模拟商赛复盘与导师面对面沙龙</p>
+                    <span class="tag">2025 Winter</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- 互动报名与组队 Section -->
+    <section id="join">
+        <h2 class="section-title">加入我们 & 寻找队友</h2>
+        <div class="interactive-container">
+            <!-- 招新通道 -->
+            <div class="form-mock-card">
+                <i class="fa-solid fa-address-card"></i>
+                <h3>新成员招新通道</h3>
+                <p style="color: var(--text-gray); margin-bottom: 25px;">无论你是金融小白还是竞赛大佬，这里都有你的舞台。点击下方提交你的个人申请表单。</p>
+                <!-- 💡核心提示：后续把这里的 '#' 替换为你真实的 Google Forms / 问卷网链接 -->
+                <a href="#" target="_blank" class="btn btn-primary">填写报名表单</a>
+            </div>
+            <!-- 组队系统 -->
+            <div class="form-mock-card" style="border-color: rgba(212,175,55,0.15)">
+                <i class="fa-solid fa-users-viewfinder" style="color: var(--accent-gold);"></i>
+                <h3>Team Matching 队友匹配</h3>
+                <p style="color: var(--text-gray); margin-bottom: 25px;">正在寻找靠谱的靠谱的 PPT 手、主讲人或建模大佬？加入我们的商赛组队信息池，寻找未来的合伙人。</p>
+                <a href="#" target="_blank" class="btn btn-secondary" style="border-color: var(--accent-gold); color: var(--accent-gold);">发布/查看组队需求</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 SSBC Nexus. Powered by Student Leadership. All Rights Reserved.</p>
+    </footer>
+
+    <!-- 交互 JavaScript 代码 -->
+    <script>
+        // 1. 随滚动自动高亮导航栏和改变导航栏透明度
+        const navbar = document.getElementById('navbar');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            // 改变导航栏样式
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // 监听当前滚动到了哪个区域
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
