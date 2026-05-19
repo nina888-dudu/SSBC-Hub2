@@ -1,1 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>SSBC Business Society</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins','Noto Sans SC',sans-serif;
+    background:#07111f;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== HERO SECTION ===== */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(5,10,20,0.75), rgba(5,10,20,0.85)),
+    url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1974&auto=format&fit=crop');
+    
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    padding:20px;
+}
+
+/* ===== CONTENT ===== */
+
+.hero-content{
+    max-width:900px;
+}
+
+.logo{
+    font-size:20px;
+    letter-spacing:4px;
+    color:#d4af37;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:700;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.highlight{
+    color:#d4af37;
+}
+
+.hero p{
+    font-size:22px;
+    line-height:1.8;
+    color:#d9d9d9;
+    margin-bottom:40px;
+}
+
+/* ===== BUTTONS ===== */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 38px;
+    border-radius:50px;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:600;
+    transition:0.3s ease;
+}
+
+.btn-primary{
+    background:#d4af37;
+    color:#07111f;
+}
+
+.btn-primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(212,175,55,0.35);
+}
+
+.btn-secondary{
+    border:2px solid white;
+    color:white;
+}
+
+.btn-secondary:hover{
+    background:white;
+    color:#07111f;
+}
+
+/* ===== SMALL GLOW EFFECT ===== */
+
+.glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(212,175,55,0.08);
+    filter:blur(120px);
+    border-radius:50%;
+    top:-100px;
+    right:-100px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:48px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="logo">
+            SSBC BUSINESS SOCIETY
+        </div>
+
+        <h1>
+            Empowering <span class="highlight">Future Business Leaders</span><br>
+            培养下一代商业领导者
+        </h1>
+
+        <p>
+            SSBC is a student-led business society focused on entrepreneurship,
+            leadership, finance, and global business competitions.<br><br>
+
+            SSBC 是一个由学生领导的商业社团，
+            致力于培养商业思维、领导力与国际化竞争能力。
+        </p>
+
+        <div class="buttons">
+
+            <a href="#" class="btn btn-primary">
+                Join Us 加入我们
+            </a>
+
+            <a href="#" class="btn btn-secondary">
+                Learn More 了解更多
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
