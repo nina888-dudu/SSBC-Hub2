@@ -3,13 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>SSBC Nexus | Business • Competition • Leadership</title>
-    <!-- 引入 Font Awesome 图标库和 Google 字体 -->
+    <title>SSBC Nexus | 商业 · 竞赛 · 领导力</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+SC:wght@300;500;700&display=swap" rel="stylesheet">
-    
     <style>
-        /* --- 全局样式与变量 --- */
+        /* --- 全局样式 (保持原有，仅调整时间线布局) --- */
         :root {
             --bg-dark: #0a0f1d;
             --bg-card: #131c31;
@@ -19,13 +17,7 @@
             --text-gray: #8a99ad;
             --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
             background-color: var(--bg-dark);
@@ -33,64 +25,81 @@
             overflow-x: hidden;
             line-height: 1.6;
         }
+        html { scroll-behavior: smooth; }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* --- 导航栏 (右上角交互跳转) --- */
+        /* --- 导航栏 (Logo在左，菜单在右) --- */
         nav {
             position: fixed;
             top: 0;
+            left: 0;
             right: 0;
-            left: auto;
-            width: auto;
+            width: 100%;
             z-index: 1000;
-            background: rgba(10, 15, 29, 0.75);
+            background: rgba(10, 15, 29, 0.85);
             backdrop-filter: blur(14px);
-            border-bottom-left-radius: 20px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            border-left: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
             align-items: center;
-            padding: 16px 32px;
+            padding: 12px 5%;
             transition: var(--transition);
             box-shadow: 0 8px 20px rgba(0,0,0,0.3);
         }
-
-        nav.scrolled {
-            background: rgba(10, 15, 29, 0.96);
-            padding: 10px 32px;
+        nav.scrolled { background: rgba(10, 15, 29, 0.96); padding: 8px 5%; }
+        
+        /* Logo区域样式 */
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            background: linear-gradient(135deg, #0f172f, #020617);
+            padding: 6px 16px;
+            border-radius: 60px;
+            border-left: 2px solid var(--accent-gold);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
-
-        .logo {
-            display: none;
+        .logo-shishi {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #FFF, #b9c8ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
         }
-
+        .logo-business {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            background: rgba(212,175,55,0.15);
+            padding: 2px 6px;
+            border-radius: 20px;
+        }
+        .logo-club {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+        
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 32px;
+            gap: 28px;
             margin: 0;
             padding: 0;
+            flex-wrap: wrap;
         }
-
         .nav-links a {
             color: var(--text-gray);
             text-decoration: none;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             transition: var(--transition);
             position: relative;
             padding: 6px 0;
-            letter-spacing: 0.5px;
         }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: #fff;
-        }
-
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
         .nav-links a::after {
             content: '';
             position: absolute;
@@ -101,214 +110,60 @@
             background: var(--primary-blue);
             transition: var(--transition);
         }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
-        .nav-links a:hover::after, .nav-links a.active::after {
-            width: 100%;
+        /* 通用样式 */
+        section { padding: 110px 8% 90px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 50px; text-align: center; position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--primary-blue); margin: 15px auto 0; border-radius: 2px; }
+        .btn {
+            padding: 14px 32px; border-radius: 40px; font-weight: 600; text-decoration: none; transition: var(--transition);
+            display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
         }
+        .btn-primary { background: var(--primary-blue); color: #fff; box-shadow: 0 8px 25px rgba(0, 82, 255, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 82, 255, 0.6); }
+        .btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: #fff; transform: translateY(-3px); }
 
-        /* --- 通用 Section 样式 --- */
-        section {
-            padding: 110px 8% 90px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 50px;
-            text-align: center;
-            position: relative;
-            letter-spacing: 1px;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background: var(--primary-blue);
-            margin: 15px auto 0;
-            border-radius: 2px;
-        }
-
-        /* --- 首页 Hero (大标题SSBC巨大 + 描述) --- */
+        /* 首页英雄区 */
         #home {
-            position: relative;
             background: radial-gradient(circle at 80% 20%, rgba(0, 82, 255, 0.2) 0%, transparent 55%),
                         radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
-            overflow: hidden;
             text-align: center;
             padding-top: 160px;
         }
-
-        .hero-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            z-index: 2;
-        }
-
-        .hero-slogan {
-            font-size: 1.2rem;
-            color: var(--primary-blue);
-            font-weight: 600;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            opacity: 0;
-            animation: fadeInUp 1s forwards 0.2s;
-        }
-
-        /* SSBC 超大标题 */
         .hero-title {
-            font-size: 7rem;
-            font-weight: 900;
-            line-height: 1;
-            margin-bottom: 20px;
-            letter-spacing: 8px;
-            text-transform: uppercase;
+            font-size: 7rem; font-weight: 900; line-height: 1; margin-bottom: 20px; letter-spacing: 8px;
             background: linear-gradient(145deg, #FFFFFF, #6c8eff);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            text-shadow: 0 5px 25px rgba(0,82,255,0.3);
-            opacity: 0;
-            animation: fadeInUp 1s forwards 0.3s;
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+            opacity: 0; animation: fadeInUp 1s forwards 0.3s;
         }
-
-        .hero-sub {
-            font-size: 1.3rem;
-            color: var(--accent-gold);
-            letter-spacing: 2px;
-            margin-bottom: 25px;
-            font-weight: 500;
-            opacity: 0;
-            animation: fadeInUp 1s forwards 0.45s;
+        .hero-sub { font-size: 1.3rem; color: var(--accent-gold); margin-bottom: 25px; opacity: 0; animation: fadeInUp 1s forwards 0.45s; }
+        .hero-desc { font-size: 1.1rem; color: var(--text-gray); max-width: 750px; margin: 0 auto 40px; opacity: 0; animation: fadeInUp 1s forwards 0.6s; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
         }
-
-        .hero-desc {
-            font-size: 1.1rem;
-            color: var(--text-gray);
-            max-width: 750px;
-            margin: 0 auto 40px;
-            line-height: 1.8;
-            opacity: 0;
-            animation: fadeInUp 1s forwards 0.6s;
-        }
-
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            opacity: 0;
-            animation: fadeInUp 1s forwards 0.8s;
-        }
-
-        .btn {
-            padding: 14px 32px;
-            border-radius: 40px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: var(--primary-blue);
-            color: #fff;
-            box-shadow: 0 8px 25px rgba(0, 82, 255, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(0, 82, 255, 0.6);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.25);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255,255,255,0.05);
-            border-color: #fff;
-            transform: translateY(-3px);
-        }
-
-        .grid-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
-            mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
-            pointer-events: none;
-        }
-
-        /* 卡片公用 */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 20px;
-        }
-
+        
+        /* 卡片布局 (商赛) */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin-top: 20px; }
         .card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            border-radius: 24px;
-            padding: 40px 30px;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
+            background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.03); border-radius: 24px;
+            padding: 30px 20px; transition: var(--transition); cursor: pointer; text-align: center;
         }
+        .card:hover { transform: translateY(-8px); border-color: rgba(0, 82, 255, 0.4); box-shadow: 0 20px 35px rgba(0, 82, 255, 0.2); }
+        .card-icon { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 20px; }
+        .card h3 { font-size: 1.6rem; margin-bottom: 10px; }
+        .card p { color: var(--text-gray); font-size: 0.9rem; }
+        .tag { background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; display: inline-block; margin-top: 12px; }
 
-        .card:hover {
-            transform: translateY(-10px) scale(1.02);
-            border-color: rgba(0, 82, 255, 0.4);
-            box-shadow: 0 20px 35px rgba(0, 82, 255, 0.2);
-        }
-
-        .card-icon {
-            font-size: 2.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 20px;
-        }
-
-        .card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 12px;
-        }
-        .card p {
-            color: var(--text-gray);
-        }
-        .card-tags {
-            margin-top: 15px;
-            display: flex;
-            gap: 8px;
-        }
-        .tag {
-            background: rgba(255,255,255,0.05);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-        }
-
-        /* 时间线 - 仅保留年份 */
+        /* 时间线 - 修复重叠 */
         .timeline {
             position: relative;
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
+            display: flex;
+            flex-direction: column;
         }
         .timeline::after {
             content: '';
@@ -318,261 +173,161 @@
             top: 0;
             bottom: 0;
             left: 50%;
+            transform: translateX(-50%);
         }
         .timeline-item {
-            padding: 10px 40px;
             position: relative;
             width: 50%;
+            padding: 20px 40px;
         }
-        .timeline-item.left { left: 0; text-align: right; }
-        .timeline-item.right { left: 50%; text-align: left; }
+        .timeline-item.left { align-self: flex-start; text-align: right; left: 0; }
+        .timeline-item.right { align-self: flex-end; text-align: left; left: 0; margin-left: auto; }
         .timeline-item::after {
             content: '⚡';
             position: absolute;
-            width: 32px;
-            height: 32px;
-            right: -16px;
+            width: 36px;
+            height: 36px;
             background: var(--bg-dark);
             border: 2px solid var(--primary-blue);
-            top: 20px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1rem;
-            transition: 0.2s;
+            top: 20px;
+            z-index: 2;
         }
-        .right::after { left: -16px; }
+        .timeline-item.left::after { right: -18px; }
+        .timeline-item.right::after { left: -18px; }
         .timeline-content {
             background: var(--bg-card);
-            padding: 20px;
+            padding: 15px 20px;
             border-radius: 20px;
             border: 1px solid rgba(255,255,255,0.05);
-            text-align: center;
         }
-        .time-year { 
-            font-size: 1.8rem; 
-            font-weight: 800; 
-            color: var(--primary-blue);
-            margin-bottom: 0;
+        .time-year { font-size: 1.8rem; font-weight: 800; color: var(--primary-blue); margin-bottom: 0; }
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 10px; align-items: center; padding: 12px 5%;}
+            .nav-links { gap: 16px; justify-content: center;}
+            .timeline::after { left: 30px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 20px; text-align: left !important; }
+            .timeline-item.left, .timeline-item.right { align-self: flex-start; margin-left: 0; }
+            .timeline-item.left::after, .timeline-item.right::after { left: 12px; right: auto; }
         }
-        .timeline-content p { display: none; } /* 隐藏描述，只留时间 */
-        .timeline-content h3 { display: none; }
 
-        /* 历年获奖 - 简洁列表形式 */
-        .awards-list {
-            max-width: 800px;
-            margin: 0 auto;
-            background: rgba(19,28,49,0.5);
-            border-radius: 28px;
-            padding: 30px 40px;
-        }
-        .award-line {
-            font-size: 1.05rem;
-            line-height: 1.8;
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            color: var(--text-gray);
-        }
-        .award-line::before {
-            content: "·";
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: var(--accent-gold);
-            margin-right: 12px;
-            display: inline-block;
-        }
+        /* 获奖列表 */
+        .awards-list { max-width: 800px; margin: 0 auto; background: rgba(19,28,49,0.5); border-radius: 28px; padding: 30px 40px; }
+        .award-line { font-size: 1.05rem; line-height: 1.8; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-gray); }
+        .award-line::before { content: "·"; font-size: 1.4rem; font-weight: bold; color: var(--accent-gold); margin-right: 12px; display: inline-block; }
 
         /* 核心成员 */
-        .leaders-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 40px;
-            margin-top: 20px;
-        }
-        .leader-card {
-            background: var(--bg-card);
-            border-radius: 28px;
-            text-align: center;
-            padding: 30px 20px;
-            transition: 0.3s;
-            border: 1px solid rgba(255,215,0,0.2);
-        }
-        .leader-card h3 { font-size: 1.8rem; color: var(--accent-gold); margin-bottom: 8px; }
-        .leader-card .role { color: var(--primary-blue); font-weight: 600; letter-spacing: 1px; margin-bottom: 15px; }
-        .leader-card .year { color: #8a99ad; font-size: 0.9rem; }
+        .leaders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+        .leader-card { background: var(--bg-card); border-radius: 28px; text-align: center; padding: 25px; border: 1px solid rgba(255,215,0,0.2); }
+        .leader-card h3 { font-size: 1.6rem; color: var(--accent-gold); }
+        .leader-card .role { color: var(--primary-blue); font-weight: 600; margin: 10px 0; }
 
-        /* 论坛样式 */
-        .forum-board {
-            background: var(--bg-card);
-            border-radius: 28px;
-            padding: 30px;
-            margin-top: 20px;
-        }
-        .forum-post {
-            background: rgba(255,255,255,0.03);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-        .forum-author { font-weight: bold; color: var(--accent-gold); display: flex; gap: 12px; align-items: baseline; }
-        .forum-text { margin-top: 8px; color: var(--text-gray); }
-        .forum-input-area {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-        .forum-input-area input, .forum-input-area textarea {
-            background: #0e1625;
-            border: 1px solid #2a3448;
-            border-radius: 40px;
-            padding: 12px 18px;
-            color: white;
-            flex: 1;
-            font-family: inherit;
-        }
-        .forum-input-area textarea { border-radius: 24px; min-width: 200px; }
-        .forum-input-area button {
-            background: var(--primary-blue);
-            border: none;
-            border-radius: 40px;
-            padding: 0 24px;
-            font-weight: bold;
-            cursor: pointer;
-            color: white;
-        }
-        .form-mock-card {
-            background: var(--bg-card);
-            border-radius: 28px;
-            padding: 40px;
-            text-align: center;
-            transition: var(--transition);
-        }
-        .form-mock-card:hover { transform: translateY(-5px); }
+        /* 活动回顾板块 */
+        .activity-grid { display: flex; flex-direction: column; gap: 40px; }
+        .activity-card { background: var(--bg-card); border-radius: 28px; display: flex; gap: 25px; padding: 25px; flex-wrap: wrap; align-items: center; }
+        .activity-img { width: 180px; height: 140px; background: linear-gradient(145deg, #1e2a47, #0f172f); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: var(--accent-gold); }
+        .activity-info { flex: 1; }
+        .activity-info h3 { font-size: 1.6rem; margin-bottom: 10px; }
+        .btn-small { padding: 8px 20px; font-size: 0.9rem; margin-top: 12px; margin-right: 10px; display: inline-block; background: #0052ff20; border-radius: 30px; text-decoration: none; color: var(--primary-blue); }
+        @media (max-width: 700px) { .activity-card { flex-direction: column; text-align: center; } .activity-img { width: 100%; } }
 
-        @media (max-width: 768px) {
-            nav { padding: 12px 20px; }
-            .nav-links { gap: 16px; }
-            .nav-links a { font-size: 0.8rem; }
-            .hero-title { font-size: 3.8rem; letter-spacing: 4px; }
-            .timeline::after { left: 20px; }
-            .timeline-item { width: 100%; padding-left: 50px; left:0; text-align: left; }
-            .timeline-item.right { left: 0; }
-            .timeline-item.left::after, .timeline-item.right::after { left: 6px; }
-            .awards-list { padding: 20px; }
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
+        /* 论坛样式 (带删除按钮) */
+        .forum-board { background: var(--bg-card); border-radius: 28px; padding: 30px; margin-top: 20px; }
+        .forum-post { background: rgba(255,255,255,0.03); border-radius: 20px; padding: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; }
+        .post-content { flex: 1; }
+        .forum-author { font-weight: bold; color: var(--accent-gold); margin-bottom: 6px; }
+        .forum-text { color: var(--text-gray); }
+        .delete-btn { background: rgba(255,80,80,0.2); border: none; color: #ff8080; border-radius: 30px; padding: 6px 16px; cursor: pointer; transition: 0.2s; }
+        .delete-btn:hover { background: rgba(255,80,80,0.5); color: white; }
+        .forum-input-area { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .forum-input-area input, .forum-input-area textarea { background: #0e1625; border: 1px solid #2a3448; border-radius: 40px; padding: 12px 18px; color: white; flex: 1; }
+        .forum-input-area button { background: var(--primary-blue); border: none; border-radius: 40px; padding: 0 28px; font-weight: bold; cursor: pointer; color: white; }
+        .form-mock-card { background: var(--bg-card); border-radius: 28px; padding: 40px; text-align: center; transition: var(--transition); }
         footer { background: #060913; padding: 30px; text-align: center; color: #6c7a92; }
     </style>
 </head>
 <body>
 
-    <!-- 右上角纯导航栏 -->
+    <!-- 导航栏 - Logo已按照图片文字嵌入 -->
     <nav id="navbar">
+        <div class="logo-area">
+            <span class="logo-shishi">SHISHI</span>
+            <span class="logo-business">BUSINESS</span>
+            <span class="logo-club">CLUB</span>
+        </div>
         <ul class="nav-links">
             <li><a href="#home" class="active">🏠 首页</a></li>
             <li><a href="#competitions">📘 商赛指南</a></li>
             <li><a href="#coreteam">👥 核心成员</a></li>
             <li><a href="#leadership">⏳ 传承时间线</a></li>
             <li><a href="#awards">🏆 历年获奖</a></li>
+            <li><a href="#activities">📸 活动回顾</a></li>
             <li><a href="#join">🤝 加入&组队</a></li>
         </ul>
     </nav>
 
-    <!-- Hero 超大SSBC + 阐述 -->
+    <!-- 首页 Hero -->
     <section id="home">
-        <div class="grid-bg"></div>
-        <div class="hero-container">
-            <p class="hero-slogan">Business • Competition • Leadership</p>
-            <h1 class="hero-title">SSBC</h1>
-            <div class="hero-sub">✦ SSBC (ShiShi Business Club) ✦</div>
-            <p class="hero-desc">
-                SSBC (ShiShi Business Club) —— ShiShi Internatial Center 由学生自主运营的商业领袖社区，专注商赛、创业思维及金融素养。我们提供商赛组队平台。无论你是新手还是老将，SSBC 赋能每一个对商科感兴趣的同学。
-            </p>
-            <div class="hero-buttons">
-                <a href="#join" class="btn btn-primary">加入联盟 <i class="fa-regular fa-paper-plane"></i></a>
-                <a href="#competitions" class="btn btn-secondary">探索商赛</a>
-            </div>
-        </div>
+        <div class="hero-container"><h1 class="hero-title">SSBC</h1><div class="hero-sub">✦ SSBC (ShiShi Business Club) ✦</div>
+        <p class="hero-desc">ShiShi International Center 由学生自主运营的商业领袖社区，提供商赛组队平台。无论你是新手还是老将，SSBC 赋能每一个对商科感兴趣的同学。</p>
+        <div class="hero-buttons"><a href="#join" class="btn btn-primary">加入联盟</a><a href="#competitions" class="btn btn-secondary">探索商赛</a></div></div>
     </section>
 
-    <!-- 商赛指南 (点击卡片跳转指定视频链接) -->
+    <!-- 商赛指南 (已将DECA/FBLA替换为SIC) -->
     <section id="competitions">
         <h2 class="section-title">商赛指南</h2>
         <div class="grid-container">
-            <div class="card" data-video="https://www.bilibili.com/video/BV1GjJhzrEvQ/">
-                <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
-                <h3>BPA</h3>
-                <p>商业全能挑战赛 · 实战演练与案例分析</p>
-                <div class="card-tags"><span class="tag">点击观看详解</span></div>
-            </div>
-            <div class="card" data-video="https://www.bilibili.com/video/BV18FMqz4EgK/">
-                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
-                <h3>NEC</h3>
-                <p>全美经济学挑战 · 学术深度碰撞</p>
-                <div class="card-tags"><span class="tag">点击观看详解</span></div>
-            </div>
-            <div class="card" data-video="https://www.bilibili.com/video/BV1cY411J7jM/">
-                <div class="card-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div>
-                <h3>Wharton</h3>
-                <p>沃顿投资竞赛 · 全球模拟投资策略</p>
-                <div class="card-tags"><span class="tag">比赛攻略视频</span></div>
-            </div>
-            <div class="card" data-video="https://www.bilibili.com/video/BV1BnT7z7EVt?spm_id_from=333.788.recommend_more_video.1&trackid=web_related_0.router-related-2589621-bzdpg.1779240966566.567&vd_source=280f15bd26f91e3e3aff2cf43c7ab405">
-                <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
-                <h3>DECA / FBLA</h3>
-                <p>商业领袖挑战 · 演讲与领导力</p>
-                <div class="card-tags"><span class="tag">点击跳转介绍</span></div>
-            </div>
+            <div class="card" data-video="https://www.bilibili.com/video/BV1GjJhzrEvQ/"><div class="card-icon"><i class="fa-solid fa-layer-group"></i></div><h3>BPA</h3><p>商业全能挑战赛 · 实战营销</p><div class="tag">点击观看</div></div>
+            <div class="card" data-video="https://www.bilibili.com/video/BV18FMqz4EgK/"><div class="card-icon"><i class="fa-solid fa-chart-line"></i></div><h3>NEC</h3><p>全美经济学挑战 · 学术深度</p><div class="tag">点击观看</div></div>
+            <div class="card" data-video="https://www.bilibili.com/video/BV1BnT7z7EVt/"><div class="card-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div><h3>Wharton</h3><p>沃顿投资竞赛 · 全球策略</p><div class="tag">点击观看</div></div>
+            <div class="card" data-video="https://www.bilibili.com/video/BV1BS421R7tB/"><div class="card-icon"><i class="fa-regular fa-building"></i></div><h3>FIBC</h3><p>国际商业模拟挑战</p><div class="tag">点击观看</div></div>
+            <div class="card" data-video="https://www.bilibili.com/video/BV1u54y1L7HU/"><div class="card-icon"><i class="fa-solid fa-globe"></i></div><h3>IEO</h3><p>国际经济奥林匹克</p><div class="tag">点击观看</div></div>
+            <!-- 修改处：DECA/FBLA 改为 SIC，并配置新视频链接 -->
+            <div class="card" data-video="https://www.bilibili.com/video/BV1aREFznE7M/"><div class="card-icon"><i class="fa-solid fa-chart-simple"></i></div><h3>SIC</h3><p>中学生投资挑战 · 金融实战</p><div class="tag">点击观看</div></div>
         </div>
+        <p style="text-align:center; margin-top:30px; color:#6c86a3;">💡 更多商赛（FBLA、钻石挑战赛等）持续更新中，敬请期待。</p>
     </section>
 
-    <!-- 核心成员 -->
-    <section id="coreteam">
-        <h2 class="section-title">✨ 核心成员 ✨</h2>
+    <!-- 核心成员 (Angela Liu 和 Sherry Wang 已加任期年份) -->
+    <section id="coreteam"><h2 class="section-title">✨ 核心成员 ✨</h2>
         <div class="leaders-grid">
-            <div class="leader-card"><h3>Elena Zhang</h3><div class="role">President (2024-2025)</div><div class="year">Co-founder · 带领社团进入BPA全球赛</div></div>
-            <div class="leader-card"><h3>Jason Wu</h3><div class="role">Vice President (2024-2025)</div><div class="year">战略组负责人 · NEC区域金牌导师</div></div>
-            <div class="leader-card"><h3>Sophia Li</h3><div class="role">President (2025-2026)</div><div class="year">现任社长 · 拓展沃顿投资赛道</div></div>
-            <div class="leader-card"><h3>Nina Wang</h3><div class="role">President (2025-2026)</div><div class="year">AP 2027届在读</div></div>
-            <div class="leader-card"><h3>Angela Liu</h3><div class="role">Vice President(2025-2026)</div><div class="year">Al 2027届在读</div></div>
-            <div class="leader-card"><h3>Sherry Wang</h3><div class="role">Vice President(2025-2026)</div><div class="year">Al 2027届在读</div></div>
+            <div class="leader-card"><h3>Elena Zhang</h3><div class="role">President (2024-2025)</div><div class="year">Co-founder</div></div>
+            <div class="leader-card"><h3>Sophia Li</h3><div class="role">President (2025-2026)</div><div class="year">现任社长</div></div>
+            <div class="leader-card"><h3>Nina Wang</h3><div class="role">President (2025-2026)</div><div class="year">AP 2027届</div></div>
+            <div class="leader-card"><h3>Angela Liu</h3><div class="role">Vice President (2025-2026)</div><div class="year">AL 2027届</div></div>
+            <div class="leader-card"><h3>Sherry Wang</h3><div class="role">Vice President (2025-2026)</div><div class="year">AL 2027届</div></div>
         </div>
     </section>
 
-    <!-- 传承时间线: 只保留年份，无任何描述 -->
-    <section id="leadership">
-        <h2 class="section-title">⏳ 传承时间线</h2>
+    <!-- 传承时间线 (只有年份) -->
+    <section id="leadership"><h2 class="section-title">⏳ 传承时间线</h2>
         <div class="timeline">
-            <div class="timeline-item left"><div class="timeline-content"><div class="time-year">2023</div><p></p></div></div>
-            <div class="timeline-item right"><div class="timeline-content"><div class="time-year">2024</div><p></p></div></div>
-            <div class="timeline-item left"><div class="timeline-content"><div class="time-year">2025</div><p></p></div></div>
-            <div class="timeline-item right"><div class="timeline-content"><div class="time-year">2026</div><p></p></div></div>
+            <div class="timeline-item left"><div class="timeline-content"><div class="time-year">2023</div></div></div>
+            <div class="timeline-item right"><div class="timeline-content"><div class="time-year">2024</div></div></div>
+            <div class="timeline-item left"><div class="timeline-content"><div class="time-year">2025</div></div></div>
+            <div class="timeline-item right"><div class="timeline-content"><div class="time-year">2026</div></div></div>
         </div>
     </section>
 
-    <!-- 历年获奖: 用· 列表形式呈现真实获奖记录 -->
-    <section id="awards">
-        <h2 class="section-title">🏅 历年获奖 🏅</h2>
+    <!-- 历年获奖列表 (按时间顺序插入新记录) -->
+    <section id="awards"><h2 class="section-title">🏅 历年获奖 🏅</h2>
         <div class="awards-list">
             <div class="award-line">2023 社长 BPA 西南铜奖</div>
             <div class="award-line">2023 社长 NEC 晋级全国站</div>
-            <div class="award-line">2023 社长 FIBC 组委会</div>
-            <div class="award-line">2023 社员 阿斯丹 区域挑战赛铜奖</div>
             <div class="award-line">2024 社长 BPA 全国银奖</div>
             <div class="award-line">2025 社长 CBPA 全国铜奖</div>
             <div class="award-line">2025 社员 CBPA 全国铜奖</div>
             <div class="award-line">2025 社长 NEC AS 个人高分选手铜奖</div>
-            <div class="award-line">2025 社员 NEC DR 个人高分选手铜奖</div>
-            <div class="award-line">2025 社员 BPA 全国铜奖</div>
             <div class="award-line">2025 社长 IEO 全国一等奖</div>
             <div class="award-line">2025 社员 LSE 全球铜奖</div>
-            <div class="award-line">2025 社员 NEC DR 晋级全国站</div>
-            <div class="award-line">2025 社员 NEC AS 晋级全国站</div>
+            <!-- 新插入的获奖记录 -->
+            <div class="award-line">2025 社员 HCBC Global</div>
+            <div class="award-line">2025 社员 阿斯丹 区域挑战赛铜奖</div>
+            <div class="award-line">2025 社员 阿斯丹 区域挑战赛铜奖</div>
             <div class="award-line">2026 社长 NEC AS 全国铜奖</div>
             <div class="award-line">2026 社长 NEC AS Marco Hall of Fame</div>
             <div class="award-line">2026 社长 NEC AS Top essay writing</div>
@@ -581,121 +336,130 @@
         </div>
     </section>
 
-    <!-- 加入&组队 (招新跳转微信 + 论坛式队友匹配) -->
-    <section id="join">
-        <h2 class="section-title">加入我们 & 队友匹配</h2>
-        <div style="display: flex; flex-direction: column; gap: 48px;">
-            <!-- 招新区域 -->
-            <div class="form-mock-card">
-                <i class="fa-brands fa-weixin" style="font-size: 3rem; color: #2bdc6e;"></i>
-                <h3>📝 招新通道 / 联系我们</h3>
-                <p style="margin: 15px 0;">填写兴趣表格 或 添加社长微信: <strong style="color:var(--accent-gold); background:#1e293b; padding:6px 12px; border-radius: 30px;">wasg_tywj</strong>  (备注SSBC)</p>
-                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                    <a href="#" class="btn btn-primary" id="fakeFormBtn">📋 填写报名表 (模拟)</a>
-                    <a href="https://weixin://contacts/profile/wasg_tywj" class="btn btn-secondary" style="border-color:#2bdc6e; color:#2bdc6e;"><i class="fa-brands fa-weixin"></i> 添加微信号</a>
-                </div>
-                <p class="note" style="font-size:0.8rem; margin-top:20px;">* 复制微信号: wasg_tywj 或点击跳转微信（移动端）</p>
-            </div>
-
-            <!-- 队友匹配：简易论坛 -->
-            <div class="forum-board">
-                <h3 style="font-size: 1.8rem; margin-bottom: 15px;">🤝 Team Matching / 组队广场</h3>
-                <p style="color:var(--text-gray); margin-bottom: 20px;">Post your request / find teammates for BPA, NEC, Wharton... 中英均可发布组队信息！</p>
-                <div id="forumPostsContainer">
-                    <div class="forum-post"><div class="forum-author">🎓 Jason L. · 寻找NEC队友</div><div class="forum-text">Looking for 2 members strong in macroeconomics! 希望队友有AS经济学基础。Wechat: jason_ssbc</div><div style="font-size:12px; color:#6c86a3;">2026-05-19</div></div>
-                    <div class="forum-post"><div class="forum-author">💼 Mia Z. · Wharton 组队</div><div class="forum-text">需要擅长金融建模/PPT设计的伙伴！We have a solid strategy, need 1 more analyst. Contact me: mia@ssbc</div><div style="font-size:12px;">2026-05-18</div></div>
-                </div>
-                <div class="forum-input-area">
-                    <input type="text" id="forumName" placeholder="Name / 昵称 (e.g., Alex)" style="flex:1;">
-                    <textarea id="forumMsg" rows="1" placeholder="Describe your request / 描述需求 (中英均可)" style="flex:2;"></textarea>
-                    <button id="publishPostBtn">发布 ✨ Post</button>
-                </div>
-            </div>
+    <!-- 活动回顾板块 -->
+    <section id="activities"><h2 class="section-title">📸 商社活动回顾</h2>
+        <div class="activity-grid">
+            <div class="activity-card"><div class="activity-img"><i class="fa-regular fa-images"></i></div><div class="activity-info"><h3>2025 秋季商业模拟挑战</h3><p>模拟真实商业环境，各小组进行产品路演。同学们展现出极强的市场分析能力。</p><a href="#" class="btn-small">📑 查看PPT (示例)</a> <a href="#" class="btn-small">🖼️ 查看现场照片</a></div></div>
+            <div class="activity-card"><div class="activity-img"><i class="fa-regular fa-calendar"></i></div><div class="activity-info"><h3>NEC 备赛集训营</h3><p>经济学导师专题讲座 + 历年真题精讲，参与同学反馈极佳。</p><a href="#" class="btn-small">📑 查看PPT</a> <a href="#" class="btn-small">📸 活动照片</a></div></div>
+            <div class="activity-card"><div class="activity-img"><i class="fa-solid fa-chalkboard-user"></i></div><div class="activity-info"><h3>沃顿投资赛策略分享会</h3><p>往届获奖学长分享投资模型搭建技巧，干货满满。</p><a href="#" class="btn-small">📑 查看PPT</a> <a href="#" class="btn-small">🎥 录屏回放</a></div></div>
         </div>
     </section>
 
-    <footer>
-        <p>© 2026 SSBC (ShiShi Business Club) · 商业探索无界 </p>
-    </footer>
+    <!-- 加入&组队 (论坛带删除和存储) -->
+    <section id="join"><h2 class="section-title">加入我们 & 队友匹配</h2>
+        <div style="display: flex; flex-direction: column; gap: 48px;">
+            <div class="form-mock-card"><i class="fa-brands fa-weixin" style="font-size: 3rem; color: #2bdc6e;"></i><h3>📝 招新通道</h3><p>添加社长微信: <strong style="color:var(--accent-gold);">wasg_tywj</strong> (备注SSBC)</p><a href="https://weixin://contacts/profile/wasg_tywj" class="btn btn-secondary"><i class="fa-brands fa-weixin"></i> 添加微信号</a></div>
+            
+            <div class="forum-board"><h3>🤝 Team Matching / 组队广场</h3><p>中英均可发布，刷新页面帖子不丢失，每条都可删除。</p>
+                <div id="forumPostsContainer"></div>
+                <div class="forum-input-area"><input type="text" id="forumName" placeholder="昵称 / Name"><textarea id="forumMsg" rows="1" placeholder="描述需求 / Describe request..."></textarea><button id="publishPostBtn">发布 ✨</button></div>
+            </div>
+        </div>
+    </section>
+    <footer><p>© 2026 SSBC (ShiShi Business Club) · 商业探索无界</p></footer>
 
     <script>
-        // 导航高亮 + 滚动
-        const navbar = document.getElementById('navbar');
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-links a');
-        window.addEventListener('scroll', () => {
-            if(window.scrollY > 50) navbar.classList.add('scrolled');
-            else navbar.classList.remove('scrolled');
-            let current = '';
-            sections.forEach(section => {
-                const top = section.offsetTop - 150;
-                if(pageYOffset >= top) current = section.getAttribute('id');
-            });
-            navLinks.forEach(a => {
-                a.classList.remove('active');
-                if(a.getAttribute('href').includes(current)) a.classList.add('active');
-            });
-        });
-
-        // 商赛卡片跳转指定视频链接（BPA和NEC采用用户指定的精确网址，其余保留通用）
+        // 商赛卡片跳转 (已更新SIC链接)
         const cards = document.querySelectorAll('#competitions .card');
         const videoMap = {
             "BPA": "https://www.bilibili.com/video/BV1GjJhzrEvQ/",
             "NEC": "https://www.bilibili.com/video/BV18FMqz4EgK/",
-            "Wharton": "https://www.bilibili.com/video/BV1cY411J7jM/",
-            "DECA / FBLA": "https://www.bilibili.com/video/BV1Xh411z7a5/"
+            "Wharton": "https://www.bilibili.com/video/BV1BnT7z7EVt/",
+            "FIBC": "https://www.bilibili.com/video/BV1BS421R7tB/",
+            "IEO": "https://www.bilibili.com/video/BV1u54y1L7HU/",
+            "SIC": "https://www.bilibili.com/video/BV1aREFznE7M/"
         };
         cards.forEach(card => {
             const titleElem = card.querySelector('h3');
             if(titleElem){
                 const name = titleElem.innerText;
-                card.addEventListener('click', (e) => {
-                    if(videoMap[name]) window.open(videoMap[name], '_blank');
-                    else window.open("https://www.bilibili.com/", '_blank');
-                });
+                card.addEventListener('click', () => { if(videoMap[name]) window.open(videoMap[name], '_blank'); });
                 card.style.cursor = 'pointer';
             }
         });
 
-        // 简易论坛功能 (保留原有交互)
-        const container = document.getElementById('forumPostsContainer');
-        const pubBtn = document.getElementById('publishPostBtn');
-        function addPost(name, msg){
-            if(!name.trim() || !msg.trim()) return;
-            const div = document.createElement('div');
-            div.className = 'forum-post';
-            const now = new Date().toISOString().slice(0,10);
-            div.innerHTML = `<div class="forum-author">👤 ${escapeHtml(name)}</div><div class="forum-text">${escapeHtml(msg)}</div><div style="font-size:12px; color:#6c86a3;">${now}</div>`;
-            container.prepend(div);
+        // 论坛持久化 + 删除功能 (保持不变)
+        let posts = [];
+        const STORAGE_KEY = 'ssbc_forum_posts';
+
+        function loadPosts() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if(stored) {
+                try { posts = JSON.parse(stored); } catch(e){ posts = []; }
+            } else {
+                posts = [
+                    { id: Date.now()+1, author: "Jason L.", text: "Looking for 2 members strong in macroeconomics! 希望队友有AS经济学基础。Wechat: jason_ssbc", date: "2026-05-19" },
+                    { id: Date.now()+2, author: "Mia Z.", text: "需要擅长金融建模/PPT设计的伙伴！We have a solid strategy, need 1 more analyst.", date: "2026-05-18" }
+                ];
+                savePosts();
+            }
+            renderPosts();
         }
-        function escapeHtml(str){
-            return str.replace(/[&<>]/g, function(m){
-                if(m === '&') return '&amp;';
-                if(m === '<') return '&lt;';
-                if(m === '>') return '&gt;';
-                return m;
+        function savePosts() { localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); }
+        function addPost(author, text) {
+            const newPost = { id: Date.now(), author: author.trim(), text: text.trim(), date: new Date().toISOString().slice(0,10) };
+            posts.unshift(newPost);
+            savePosts();
+            renderPosts();
+        }
+        function deletePost(id) {
+            posts = posts.filter(p => p.id != id);
+            savePosts();
+            renderPosts();
+        }
+        function renderPosts() {
+            const container = document.getElementById('forumPostsContainer');
+            if(!container) return;
+            if(posts.length === 0) { container.innerHTML = '<div style="padding:20px; text-align:center; color:gray;">暂无组队信息，快来发布第一条~</div>'; return; }
+            container.innerHTML = posts.map(post => `
+                <div class="forum-post" data-id="${post.id}">
+                    <div class="post-content">
+                        <div class="forum-author">👤 ${escapeHtml(post.author)}</div>
+                        <div class="forum-text">${escapeHtml(post.text)}</div>
+                        <div style="font-size:12px; color:#6c86a3; margin-top:6px;">${post.date}</div>
+                    </div>
+                    <button class="delete-btn" data-id="${post.id}">删除</button>
+                </div>
+            `).join('');
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    deletePost(id);
+                });
             });
         }
+        function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+        
+        const pubBtn = document.getElementById('publishPostBtn');
         if(pubBtn){
-            pubBtn.addEventListener('click', ()=>{
+            pubBtn.addEventListener('click', () => {
                 const author = document.getElementById('forumName').value.trim();
                 const content = document.getElementById('forumMsg').value.trim();
                 if(author && content){
                     addPost(author, content);
                     document.getElementById('forumName').value = '';
                     document.getElementById('forumMsg').value = '';
-                } else alert("Please fill both name and message / 请填写昵称和内容");
+                } else alert("请填写昵称和内容 / Please fill both fields");
             });
         }
+        loadPosts();
 
-        // 模拟报名表提醒（防止空链接）
-        const fakeBtn = document.getElementById('fakeFormBtn');
-        if(fakeBtn){
-            fakeBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                alert("欢迎加入 SSBC！请复制微信号 wasg_tywj 添加社长获取正式报名表。");
+        // 导航高亮滚动
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if(window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const top = section.offsetTop - 150;
+                if(pageYOffset >= top) current = section.getAttribute('id');
             });
-        }
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.remove('active');
+                if(a.getAttribute('href').includes(current)) a.classList.add('active');
+            });
+        });
     </script>
 </body>
 </html>
