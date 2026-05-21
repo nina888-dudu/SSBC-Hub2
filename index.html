@@ -26,7 +26,6 @@
         }
         html { scroll-behavior: smooth; }
 
-        /* 导航栏 */
         nav {
             position: fixed;
             top: 0;
@@ -92,7 +91,6 @@
         .btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.25); }
         .btn-secondary:hover { background: rgba(255,255,255,0.05); }
 
-        /* 首页 */
         #home {
             text-align: center;
             padding-top: 160px;
@@ -106,7 +104,7 @@
         .hero-sub { font-size: 1.2rem; color: var(--accent-gold); margin-bottom: 20px; }
         .hero-desc { font-size: 1rem; color: var(--text-gray); max-width: 700px; margin: 0 auto 30px; }
 
-        /* 商赛卡片 */
+        /* 通用卡片 */
         .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 20px; }
         .card {
             background: var(--bg-card); border-radius: 24px; padding: 30px 20px;
@@ -118,7 +116,69 @@
         .card p { color: var(--text-gray); font-size: 0.85rem; }
         .tag { background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; display: inline-block; margin-top: 10px; }
 
-        /* ========== 时间线 - 完全修复版 ========== */
+        /* 学习资料板块专用的嵌套卡片布局 */
+        .study-section {
+            background: rgba(10,15,29,0.6);
+            border-radius: 40px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(2px);
+        }
+        .study-category-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-gold);
+            padding-left: 18px;
+            color: var(--accent-gold);
+        }
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 10px;
+        }
+        .subject-card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 18px 12px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .subject-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-blue);
+            background: #1a2742;
+        }
+        .subject-card i { font-size: 2rem; color: var(--primary-blue); margin-bottom: 12px; display: block; }
+        .subject-card span { font-weight: 600; font-size: 1.1rem; }
+        .file-upload-note {
+            margin-top: 18px;
+            background: #0d1424;
+            border-radius: 28px;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border: 1px dashed var(--accent-gold);
+        }
+        .upload-demo-link {
+            background: #0052ff20;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #8aadff;
+            text-decoration: none;
+        }
+
+        /* 时间线完全修复版 */
         .timeline {
             position: relative;
             max-width: 1000px;
@@ -184,16 +244,8 @@
             transform: translateY(-5px);
             border-color: var(--accent-gold) !important;
         }
-        .time-year {
-            font-size: 2rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff, var(--primary-blue));
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            text-align: center;
-        }
-        /* 移动端修复 - 彻底解决重叠 */
+        .time-year { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #fff, var(--primary-blue)); background-clip: text; -webkit-background-clip: text; color: transparent; text-align: center; }
+
         @media (max-width: 768px) {
             .timeline::after { left: 24px; transform: none; }
             .timeline-item {
@@ -204,37 +256,25 @@
                 text-align: left !important;
                 margin-bottom: 30px;
             }
-            .timeline-item.left::after,
-            .timeline-item.right::after {
-                left: 2px !important;
-                right: auto !important;
-                top: 20px;
-                width: 36px;
-                height: 36px;
-                font-size: 1rem;
-            }
-            .timeline-item.left .timeline-content,
-            .timeline-item.right .timeline-content {
-                border-left: 3px solid var(--primary-blue);
-                border-right: none;
-                text-align: left;
-            }
+            .timeline-item.left::after, .timeline-item.right::after { left: 2px !important; right: auto !important; top: 20px; width: 36px; height: 36px; font-size: 1rem; }
+            .timeline-item.left .timeline-content, .timeline-item.right .timeline-content { border-left: 3px solid var(--primary-blue); border-right: none; text-align: left; }
             .timeline-content { padding: 16px 20px; }
             .time-year { font-size: 1.5rem; text-align: left; }
+            .hero-title { font-size: 3.5rem; }
+            .section-title { font-size: 2rem; }
+            nav { flex-direction: column; gap: 10px; align-items: center; }
+            .nav-links { justify-content: center; gap: 12px; }
         }
 
-        /* 获奖列表 */
         .awards-list { max-width: 800px; margin: 0 auto; background: rgba(19,28,49,0.5); border-radius: 28px; padding: 30px 40px; }
         .award-line { font-size: 1rem; line-height: 1.8; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-gray); }
         .award-line::before { content: "·"; font-size: 1.2rem; font-weight: bold; color: var(--accent-gold); margin-right: 12px; display: inline-block; }
 
-        /* 核心成员 */
         .leaders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
-        .leader-card { background: var(--bg-card); border-radius: 28px; text-align: center; padding: 25px; border: 1px solid rgba(255,215,0,0.2); }
+        .leader-card { background: var(--bg-card); border-radius: 28px; text-align: center; padding: 25px; border: 1px solid rgba(212,175,55,0.2); }
         .leader-card h3 { font-size: 1.5rem; color: var(--accent-gold); }
         .leader-card .role { color: var(--primary-blue); font-weight: 600; margin: 10px 0; }
 
-        /* 活动回顾 */
         .activity-grid { display: flex; flex-direction: column; gap: 30px; }
         .activity-card { background: var(--bg-card); border-radius: 28px; display: flex; gap: 25px; padding: 25px; flex-wrap: wrap; align-items: center; }
         .activity-img { width: 150px; height: 120px; background: linear-gradient(145deg, #1e2a47, #0f172f); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--accent-gold); }
@@ -242,7 +282,6 @@
         .activity-info h3 { font-size: 1.4rem; margin-bottom: 8px; }
         .btn-small { padding: 6px 16px; font-size: 0.8rem; margin-top: 10px; margin-right: 8px; display: inline-block; background: #0052ff20; border-radius: 30px; text-decoration: none; color: var(--primary-blue); }
 
-        /* 论坛 */
         .forum-board { background: var(--bg-card); border-radius: 28px; padding: 25px; margin-top: 20px; }
         .forum-post { background: rgba(255,255,255,0.03); border-radius: 20px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
         .forum-author { font-weight: bold; color: var(--accent-gold); margin-bottom: 5px; }
@@ -252,18 +291,13 @@
         .forum-input-area input, .forum-input-area textarea { background: #0e1625; border: 1px solid #2a3448; border-radius: 40px; padding: 10px 16px; color: white; flex: 1; }
         .forum-input-area button { background: var(--primary-blue); border: none; border-radius: 40px; padding: 0 24px; font-weight: bold; cursor: pointer; color: white; }
         .form-mock-card { background: var(--bg-card); border-radius: 28px; padding: 35px; text-align: center; }
-        
         footer { background: #060913; padding: 25px; text-align: center; color: #6c7a92; font-size: 0.8rem; }
         
         @media (max-width: 768px) {
             section { padding: 100px 5% 60px; }
-            .hero-title { font-size: 3.5rem; }
-            .section-title { font-size: 2rem; }
-            .awards-list { padding: 20px; }
             .activity-card { flex-direction: column; text-align: center; }
             .activity-img { width: 100%; }
-            nav { flex-direction: column; gap: 10px; align-items: center; }
-            .nav-links { justify-content: center; gap: 12px; }
+            .study-category-title { font-size: 1.4rem; }
         }
     </style>
 </head>
@@ -278,6 +312,7 @@
         <ul class="nav-links">
             <li><a href="#home" class="active">🏠 首页</a></li>
             <li><a href="#competitions">📘 商赛指南</a></li>
+            <li><a href="#study">📚 学习资料</a></li>
             <li><a href="#coreteam">👥 核心成员</a></li>
             <li><a href="#leadership">⏳ 传承时间线</a></li>
             <li><a href="#awards">🏆 历年获奖</a></li>
@@ -286,7 +321,6 @@
         </ul>
     </nav>
 
-    <!-- 首页 -->
     <section id="home">
         <div class="hero-container">
             <h1 class="hero-title">SSBC</h1>
@@ -312,6 +346,64 @@
         </div>
     </section>
 
+    <!-- ========= 新增板块：学习资料分享 (完全按照需求: AP/AL/竞赛，嵌套跳转 & GitHub下载方案) ========= -->
+    <section id="study">
+        <h2 class="section-title">📚 学习资料分享</h2>
+        
+        <!-- AP 大板块 -->
+        <div class="study-section">
+            <div class="study-category-title"><i class="fa-solid fa-graduation-cap"></i> AP 经济学</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-type="ap_micro"><i class="fa-solid fa-chart-line"></i><span>微观经济学<br>Micro</span><div class="tag">视频课</div></div>
+                <div class="subject-card" data-type="ap_macro"><i class="fa-solid fa-globe"></i><span>宏观经济学<br>Macro</span><div class="tag">视频课</div></div>
+            </div>
+            <!-- 文件上传示范：利用 GitHub 实现下载 (展示可替换链接) -->
+            <div class="file-upload-note">
+                <span><i class="fa-brands fa-github"></i>  📁 社员分享的AP复习资料 (GitHub下载)</span>
+                <div>
+                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/ap-micro-notes.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> 微观笔记PDF</a>
+                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/ap-macro-practice.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> 宏观练习题</a>
+                </div>
+                <span style="font-size:0.7rem; color:#6c86a3;">💡 社长可将文件上传至GitHub仓库，右键复制原始链接，替换上方链接即可</span>
+            </div>
+        </div>
+
+        <!-- AL 大板块 (as, ig) -->
+        <div class="study-section">
+            <div class="study-category-title"><i class="fa-solid fa-book-open"></i> A-Level 经济</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-type="al_as"><i class="fa-regular fa-file-lines"></i><span>AS 阶段</span><div class="tag">精讲/资料</div></div>
+                <div class="subject-card" data-type="al_ig"><i class="fa-solid fa-seedling"></i><span>IG 预科</span><div class="tag">基础概念</div></div>
+            </div>
+            <div class="file-upload-note">
+                <span><i class="fa-brands fa-github"></i>  📘 AL历年真题 & 学习指南 (GitHub直链下载)</span>
+                <div>
+                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/al-as-notes.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> AS知识点汇总</a>
+                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/ig-economics-guide.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> IG经济词汇表</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 竞赛大板块 (NEC, IEO, BPA) -->
+        <div class="study-section">
+            <div class="study-category-title"><i class="fa-solid fa-trophy"></i> 商科竞赛特训</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-type="competition_nec"><i class="fa-solid fa-chart-simple"></i><span>NEC 全美经济学挑战</span><div class="tag">真题/课程</div></div>
+                <div class="subject-card" data-type="competition_ieo"><i class="fa-solid fa-chart-gantt"></i><span>IEO 国际经济奥赛</span><div class="tag">备赛资源</div></div>
+                <div class="subject-card" data-type="competition_bpa"><i class="fa-solid fa-briefcase"></i><span>BPA 商业全能挑战</span><div class="tag">案例库</div></div>
+            </div>
+            <div class="file-upload-note">
+                <span><i class="fa-brands fa-github"></i>  🏅 竞赛高分学长笔记 (GitHub下载)</span>
+                <div>
+                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/NEC-pastpaper.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> NEC历年真题</a>
+                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/IEO-prep-slides.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> IEO思维导图</a>
+                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/BPA-case-study.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> BPA案例解析</a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 10px; font-size:0.8rem; background:#0c1120; border-radius: 40px; padding: 10px;"><i class="fa-regular fa-circle-question"></i> 想上传自己的文件？将资料上传至GitHub仓库，获取文件的原始(raw)链接，替换上面蓝色下载按钮链接即可，社员点击直接下载。</div>
+    </section>
+
     <!-- 核心成员 -->
     <section id="coreteam">
         <h2 class="section-title">✨ 核心成员 ✨</h2>
@@ -324,7 +416,7 @@
         </div>
     </section>
 
-    <!-- 时间线 - 已修复 -->
+    <!-- 时间线 -->
     <section id="leadership">
         <h2 class="section-title">⏳ 传承时间线</h2>
         <div class="timeline">
@@ -339,22 +431,14 @@
     <section id="awards">
         <h2 class="section-title">🏅 历年获奖 🏅</h2>
         <div class="awards-list">
-            <div class="award-line">2023 社长 BPA 西南铜奖</div>
-            <div class="award-line">2023 社长 NEC 晋级全国站</div>
-            <div class="award-line">2024 社长 BPA 全国银奖</div>
-            <div class="award-line">2025 社长 CBPA 全国铜奖</div>
-            <div class="award-line">2025 社员 CBPA 全国铜奖</div>
-            <div class="award-line">2025 社长 NEC AS 个人高分选手铜奖</div>
-            <div class="award-line">2025 社长 IEO 全国一等奖</div>
-            <div class="award-line">2025 社员 LSE 全球铜奖</div>
-            <div class="award-line">2025 社员 HCBC Global</div>
-            <div class="award-line">2025 社员 阿斯丹 区域挑战赛铜奖</div>
-            <div class="award-line">2025 社员 阿斯丹 区域挑战赛铜奖</div>
-            <div class="award-line">2026 社长 NEC AS 全国铜奖</div>
-            <div class="award-line">2026 社长 NEC AS Marco Hall of Fame</div>
-            <div class="award-line">2026 社长 NEC AS Top essay writing</div>
-            <div class="award-line">2026 社长 NEC AS 晋级全球站</div>
-            <div class="award-line">2026 社员 CBPA 全国金奖</div>
+            <div class="award-line">2023 社长 BPA 西南铜奖</div><div class="award-line">2023 社长 NEC 晋级全国站</div>
+            <div class="award-line">2024 社长 BPA 全国银奖</div><div class="award-line">2025 社长 CBPA 全国铜奖</div>
+            <div class="award-line">2025 社员 CBPA 全国铜奖</div><div class="award-line">2025 社长 NEC AS 个人高分选手铜奖</div>
+            <div class="award-line">2025 社长 IEO 全国一等奖</div><div class="award-line">2025 社员 LSE 全球铜奖</div>
+            <div class="award-line">2025 社员 HCBC Global</div><div class="award-line">2025 社员 阿斯丹 区域挑战赛铜奖</div>
+            <div class="award-line">2025 社员 阿斯丹 区域挑战赛铜奖</div><div class="award-line">2026 社长 NEC AS 全国铜奖</div>
+            <div class="award-line">2026 社长 NEC AS Marco Hall of Fame</div><div class="award-line">2026 社长 NEC AS Top essay writing</div>
+            <div class="award-line">2026 社长 NEC AS 晋级全球站</div><div class="award-line">2026 社员 CBPA 全国金奖</div>
         </div>
     </section>
 
@@ -380,7 +464,7 @@
             </div>
             <div class="forum-board">
                 <h3>🤝 Team Matching / 组队广场</h3>
-                <p>中英均可发布，刷新页面帖子不丢失，每条都可删除。</p>
+                <p>中英均可发布，每条都可删除。</p>
                 <div id="forumPostsContainer"></div>
                 <div class="forum-input-area">
                     <input type="text" id="forumName" placeholder="昵称 / Name">
@@ -396,13 +480,32 @@
     <script>
         // 商赛卡片跳转
         document.querySelectorAll('.card').forEach(card => {
-            card.addEventListener('click', () => {
-                let url = card.getAttribute('data-url');
-                if(url) window.open(url, '_blank');
+            card.addEventListener('click', () => { let url = card.getAttribute('data-url'); if(url) window.open(url, '_blank'); });
+        });
+
+        // ****** 学习资料子级跳转逻辑 (AP微观/宏观 + AL as/ig + 竞赛 nec/ieo/bpa) ******
+        const resourceLinks = {
+            ap_micro: 'https://www.bilibili.com/video/BV1mA411b7JY/?spm_id_from=333.337.search-card.all.click&vd_source=280f15bd26f91e3e3aff2cf43c7ab405',
+            ap_macro: 'https://www.bilibili.com/video/BV1qf4y1m7qe?spm_id_from=333.788.recommend_more_video.0&trackid=web_related_0.router-related-2589621-n4rxt.1779348119792.561&vd_source=280f15bd26f91e3e3aff2cf43c7ab405',
+            al_as: 'https://www.bilibili.com/video/BV1sS4y1E7kP?p=1&vd_source=280f15bd26f91e3e3aff2cf43c7ab405',   // AS 精选讲解 (示例链接)
+            al_ig: 'https://www.bilibili.com/video/BV1Ff4y1L7sE?vd_source=280f15bd26f91e3e3aff2cf43c7ab405',     // IG经济入门
+            competition_nec: 'https://www.bilibili.com/video/BV18FMqz4EgK/?vd_source=280f15bd26f91e3e3aff2cf43c7ab405', // NEC 备赛指南
+            competition_ieo: 'https://www.bilibili.com/video/BV1u54y1L7HU/?vd_source=280f15bd26f91e3e3aff2cf43c7ab405', // IEO 官方介绍
+            competition_bpa: 'https://www.bilibili.com/video/BV1GjJhzrEvQ/?vd_source=280f15bd26f91e3e3aff2cf43c7ab405'   // BPA 备赛解读
+        };
+        document.querySelectorAll('.subject-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                let type = card.getAttribute('data-type');
+                if(type && resourceLinks[type]) {
+                    window.open(resourceLinks[type], '_blank');
+                } else {
+                    alert("资料即将更新，可关注社群获取最新链接~");
+                }
             });
         });
 
-        // 论坛功能
+        // 论坛功能 (localstorage)
         let posts = [];
         const STORAGE_KEY = 'ssbc_forum_posts';
         function loadPosts() {
@@ -444,7 +547,7 @@
         });
         loadPosts();
 
-        // 导航高亮
+        // 导航高亮 + 滚动效果
         window.addEventListener('scroll', () => {
             document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
             let current = '';
