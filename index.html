@@ -104,7 +104,6 @@
         .hero-sub { font-size: 1.2rem; color: var(--accent-gold); margin-bottom: 20px; }
         .hero-desc { font-size: 1rem; color: var(--text-gray); max-width: 700px; margin: 0 auto 30px; }
 
-        /* 通用卡片 */
         .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 20px; }
         .card {
             background: var(--bg-card); border-radius: 24px; padding: 30px 20px;
@@ -116,7 +115,7 @@
         .card p { color: var(--text-gray); font-size: 0.85rem; }
         .tag { background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; display: inline-block; margin-top: 10px; }
 
-        /* 学习资料板块专用的嵌套卡片布局 */
+        /* 学习资料板块 - 无GitHub元素，仅卡片+网盘 */
         .study-section {
             background: rgba(10,15,29,0.6);
             border-radius: 40px;
@@ -154,7 +153,9 @@
         }
         .subject-card i { font-size: 2rem; color: var(--primary-blue); margin-bottom: 12px; display: block; }
         .subject-card span { font-weight: 600; font-size: 1.1rem; }
-        .file-upload-note {
+        
+        /* 百度网盘专用提示框 */
+        .baidu-note {
             margin-top: 18px;
             background: #0d1424;
             border-radius: 28px;
@@ -166,16 +167,17 @@
             gap: 15px;
             border: 1px dashed var(--accent-gold);
         }
-        .upload-demo-link {
+        .baidu-link {
             background: #0052ff20;
             padding: 8px 18px;
             border-radius: 40px;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             color: #8aadff;
             text-decoration: none;
+            word-break: break-all;
         }
 
         /* 时间线完全修复版 */
@@ -346,7 +348,7 @@
         </div>
     </section>
 
-    <!-- ========= 新增板块：学习资料分享 (完全按照需求: AP/AL/竞赛，嵌套跳转 & GitHub下载方案) ========= -->
+    <!-- ========= 学习资料分享板块 (按要求：AP/AL/商赛资料，无GitHub，NEC跳转百度网盘) ========= -->
     <section id="study">
         <h2 class="section-title">📚 学习资料分享</h2>
         
@@ -354,17 +356,8 @@
         <div class="study-section">
             <div class="study-category-title"><i class="fa-solid fa-graduation-cap"></i> AP 经济学</div>
             <div class="subject-grid">
-                <div class="subject-card" data-type="ap_micro"><i class="fa-solid fa-chart-line"></i><span>微观经济学<br>Micro</span><div class="tag">视频课</div></div>
-                <div class="subject-card" data-type="ap_macro"><i class="fa-solid fa-globe"></i><span>宏观经济学<br>Macro</span><div class="tag">视频课</div></div>
-            </div>
-            <!-- 文件上传示范：利用 GitHub 实现下载 (展示可替换链接) -->
-            <div class="file-upload-note">
-                <span><i class="fa-brands fa-github"></i>  📁 社员分享的AP复习资料 (GitHub下载)</span>
-                <div>
-                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/ap-micro-notes.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> 微观笔记PDF</a>
-                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/ap-macro-practice.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> 宏观练习题</a>
-                </div>
-                <span style="font-size:0.7rem; color:#6c86a3;">💡 社长可将文件上传至GitHub仓库，右键复制原始链接，替换上方链接即可</span>
+                <div class="subject-card" data-type="ap_micro"><i class="fa-solid fa-chart-line"></i><span>微观经济学<br>Micro</span><div class="tag">视频课程</div></div>
+                <div class="subject-card" data-type="ap_macro"><i class="fa-solid fa-globe"></i><span>宏观经济学<br>Macro</span><div class="tag">视频课程</div></div>
             </div>
         </div>
 
@@ -375,33 +368,24 @@
                 <div class="subject-card" data-type="al_as"><i class="fa-regular fa-file-lines"></i><span>AS 阶段</span><div class="tag">精讲/资料</div></div>
                 <div class="subject-card" data-type="al_ig"><i class="fa-solid fa-seedling"></i><span>IG 预科</span><div class="tag">基础概念</div></div>
             </div>
-            <div class="file-upload-note">
-                <span><i class="fa-brands fa-github"></i>  📘 AL历年真题 & 学习指南 (GitHub直链下载)</span>
-                <div>
-                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/al-as-notes.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> AS知识点汇总</a>
-                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/ig-economics-guide.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> IG经济词汇表</a>
-                </div>
-            </div>
         </div>
 
-        <!-- 竞赛大板块 (NEC, IEO, BPA) -->
+        <!-- 商赛资料大板块 (原竞赛特训改为商赛资料，NEC卡片跳转百度网盘) -->
         <div class="study-section">
-            <div class="study-category-title"><i class="fa-solid fa-trophy"></i> 商科竞赛特训</div>
+            <div class="study-category-title"><i class="fa-solid fa-trophy"></i> 商赛资料</div>
             <div class="subject-grid">
-                <div class="subject-card" data-type="competition_nec"><i class="fa-solid fa-chart-simple"></i><span>NEC 全美经济学挑战</span><div class="tag">真题/课程</div></div>
+                <!-- NEC 使用百度网盘链接，其他维持原有bilibili向导 -->
+                <div class="subject-card" id="necBaiduCard"><i class="fa-solid fa-chart-simple"></i><span>NEC 全美经济学挑战</span><div class="tag">真题/资料包</div></div>
                 <div class="subject-card" data-type="competition_ieo"><i class="fa-solid fa-chart-gantt"></i><span>IEO 国际经济奥赛</span><div class="tag">备赛资源</div></div>
                 <div class="subject-card" data-type="competition_bpa"><i class="fa-solid fa-briefcase"></i><span>BPA 商业全能挑战</span><div class="tag">案例库</div></div>
             </div>
-            <div class="file-upload-note">
-                <span><i class="fa-brands fa-github"></i>  🏅 竞赛高分学长笔记 (GitHub下载)</span>
-                <div>
-                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/NEC-pastpaper.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> NEC历年真题</a>
-                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/IEO-prep-slides.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> IEO思维导图</a>
-                    <a href="https://github.com/yourdemo/ssbc-resources/raw/main/BPA-case-study.pdf" class="upload-demo-link" target="_blank"><i class="fa-solid fa-download"></i> BPA案例解析</a>
-                </div>
+            <!-- 百度网盘快捷提示 (仅展示NEC网盘信息，无GitHub) -->
+            <div class="baidu-note">
+                <span><i class="fa-brands fa-baidu"></i>  📦 NEC全套资料 (百度网盘)</span>
+                <a href="https://pan.baidu.com/s/1QDgPMBWsxE8OX51NaGKgRA?pwd=1234" target="_blank" class="baidu-link" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> 点击获取NEC资源 提取码: 1234</a>
             </div>
         </div>
-        <div style="text-align: center; margin-top: 10px; font-size:0.8rem; background:#0c1120; border-radius: 40px; padding: 10px;"><i class="fa-regular fa-circle-question"></i> 想上传自己的文件？将资料上传至GitHub仓库，获取文件的原始(raw)链接，替换上面蓝色下载按钮链接即可，社员点击直接下载。</div>
+        <div style="text-align: center; margin-top: 10px; font-size:0.75rem; background:#0c1120; border-radius: 40px; padding: 10px;"><i class="fa-regular fa-circle-info"></i> 点击卡片查看对应视频课，NEC资料点击上方网盘链接获取</div>
     </section>
 
     <!-- 核心成员 -->
@@ -442,13 +426,13 @@
         </div>
     </section>
 
-    <!-- 活动回顾 -->
+    <!-- 活动回顾：更名为2025-2026第一次社团 / 第二次社团 / 第三次社团 -->
     <section id="activities">
         <h2 class="section-title">📸 商社活动回顾</h2>
         <div class="activity-grid">
-            <div class="activity-card"><div class="activity-img"><i class="fa-regular fa-images"></i></div><div class="activity-info"><h3>2025 秋季商业模拟挑战</h3><p>模拟真实商业环境，各小组进行产品路演。</p><a href="#" class="btn-small">📑 查看PPT</a><a href="#" class="btn-small">🖼️ 查看照片</a></div></div>
-            <div class="activity-card"><div class="activity-img"><i class="fa-regular fa-calendar"></i></div><div class="activity-info"><h3>NEC 备赛集训营</h3><p>经济学导师专题讲座 + 历年真题精讲。</p><a href="#" class="btn-small">📑 查看PPT</a><a href="#" class="btn-small">📸 活动照片</a></div></div>
-            <div class="activity-card"><div class="activity-img"><i class="fa-solid fa-chalkboard-user"></i></div><div class="activity-info"><h3>沃顿投资赛策略分享会</h3><p>往届获奖学长分享投资模型搭建技巧。</p><a href="#" class="btn-small">📑 查看PPT</a><a href="#" class="btn-small">🎥 录屏回放</a></div></div>
+            <div class="activity-card"><div class="activity-img"><i class="fa-regular fa-images"></i></div><div class="activity-info"><h3>2025-2026 第一次社团</h3><p>新学期破冰 & 商赛组队规划，成员介绍与年度目标。</p><a href="#" class="btn-small">📑 查看PPT</a><a href="#" class="btn-small">🖼️ 查看照片</a></div></div>
+            <div class="activity-card"><div class="activity-img"><i class="fa-regular fa-calendar"></i></div><div class="activity-info"><h3>2025-2026 第二次社团</h3><p>NEC 备赛集训 + 经济学案例分析 workshop。</p><a href="#" class="btn-small">📑 查看PPT</a><a href="#" class="btn-small">📸 活动照片</a></div></div>
+            <div class="activity-card"><div class="activity-img"><i class="fa-solid fa-chalkboard-user"></i></div><div class="activity-info"><h3>2025-2026 第三次社团</h3><p>沃顿投资赛策略分享会 & 模拟路演实战。</p><a href="#" class="btn-small">📑 查看PPT</a><a href="#" class="btn-small">🎥 录屏回放</a></div></div>
         </div>
     </section>
 
@@ -483,17 +467,20 @@
             card.addEventListener('click', () => { let url = card.getAttribute('data-url'); if(url) window.open(url, '_blank'); });
         });
 
-        // ****** 学习资料子级跳转逻辑 (AP微观/宏观 + AL as/ig + 竞赛 nec/ieo/bpa) ******
+        // ****** 学习资料跳转逻辑 ******
+        // 常规bilibili资源映射 (AP微观/宏观, AL as/ig, IEO, BPA)
         const resourceLinks = {
             ap_micro: 'https://www.bilibili.com/video/BV1mA411b7JY/?spm_id_from=333.337.search-card.all.click&vd_source=280f15bd26f91e3e3aff2cf43c7ab405',
             ap_macro: 'https://www.bilibili.com/video/BV1qf4y1m7qe?spm_id_from=333.788.recommend_more_video.0&trackid=web_related_0.router-related-2589621-n4rxt.1779348119792.561&vd_source=280f15bd26f91e3e3aff2cf43c7ab405',
-            al_as: 'https://www.bilibili.com/video/BV1sS4y1E7kP?p=1&vd_source=280f15bd26f91e3e3aff2cf43c7ab405',   // AS 精选讲解 (示例链接)
-            al_ig: 'https://www.bilibili.com/video/BV1Ff4y1L7sE?vd_source=280f15bd26f91e3e3aff2cf43c7ab405',     // IG经济入门
-            competition_nec: 'https://www.bilibili.com/video/BV18FMqz4EgK/?vd_source=280f15bd26f91e3e3aff2cf43c7ab405', // NEC 备赛指南
-            competition_ieo: 'https://www.bilibili.com/video/BV1u54y1L7HU/?vd_source=280f15bd26f91e3e3aff2cf43c7ab405', // IEO 官方介绍
-            competition_bpa: 'https://www.bilibili.com/video/BV1GjJhzrEvQ/?vd_source=280f15bd26f91e3e3aff2cf43c7ab405'   // BPA 备赛解读
+            al_as: 'https://www.bilibili.com/video/BV1sS4y1E7kP?p=1&vd_source=280f15bd26f91e3e3aff2cf43c7ab405',
+            al_ig: 'https://www.bilibili.com/video/BV1Ff4y1L7sE?vd_source=280f15bd26f91e3e3aff2cf43c7ab405',
+            competition_ieo: 'https://www.bilibili.com/video/BV1u54y1L7HU/?vd_source=280f15bd26f91e3e3aff2cf43c7ab405',
+            competition_bpa: 'https://www.bilibili.com/video/BV1GjJhzrEvQ/?vd_source=280f15bd26f91e3e3aff2cf43c7ab405'
         };
+        // 为普通卡片绑定跳转 (排除NEC网盘卡片)
         document.querySelectorAll('.subject-card').forEach(card => {
+            // NEC卡片单独处理百度网盘，不由通用逻辑控制
+            if(card.id === 'necBaiduCard') return;
             card.addEventListener('click', (e) => {
                 e.stopPropagation();
                 let type = card.getAttribute('data-type');
@@ -504,6 +491,14 @@
                 }
             });
         });
+        // NEC 百度网盘卡片单独绑定
+        const necCard = document.getElementById('necBaiduCard');
+        if(necCard) {
+            necCard.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.open('https://pan.baidu.com/s/1QDgPMBWsxE8OX51NaGKgRA?pwd=1234', '_blank');
+            });
+        }
 
         // 论坛功能 (localstorage)
         let posts = [];
